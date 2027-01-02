@@ -408,7 +408,7 @@ function addItem(file, sizeStr, thumbURL, kind){
       '<span class="tag up">上传中…</span>' +
     '</div>' +
     '<div class="linkbox" style="display:none"><input readonly value="">' +
-      '<button class="copy">复制</button><button class="copy dl">下载</button><a class="copy raw" target="_blank" rel="noopener" style="text-decoration:none">原链</a></div>' + preview;
+      '<button class="copy">复制</button><button class="copy dl">下载</button><a class="copy raw" target="_blank" rel="noopener" style="text-decoration:none">直链</a></div>' + preview;
   listWrap.insertBefore(box, emptyEl);
   return box;
 }
@@ -445,7 +445,7 @@ function setOK(box, url){
     });
   };
   var rawA = lb.querySelector('.raw');
-  if(rawA) rawA.href = url.replace(/^https:\/\/cdn\.jsdelivr\.net\/gh\/([^@]+)@([^\/]+)\//, 'https://github.com/$1/raw/$2/');
+  if(rawA) rawA.href = 'https://' + CFG.owner + '.github.io/' + CFG.repo + '/' + CFG.dir + '/' + url.split('/').pop();
   var prev = box.querySelector('.preview');
   prev.style.display = 'block';
   if(box._kind === 'video'){ prev.querySelector('video').src = url; }
