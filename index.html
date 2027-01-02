@@ -445,7 +445,7 @@ function setOK(box, url){
     });
   };
   var rawA = lb.querySelector('.raw');
-  if(rawA) rawA.href = 'https://' + CFG.owner + '.github.io/' + CFG.repo + '/' + CFG.dir + '/' + url.split('/').pop();
+  if(rawA) rawA.href = 'https://raw.githubusercontent.com/' + CFG.owner + '/' + CFG.repo + '/' + CFG.branch + '/' + CFG.dir + '/' + url.split('/').pop();
   var prev = box.querySelector('.preview');
   prev.style.display = 'block';
   if(box._kind === 'video'){ prev.querySelector('video').src = url; }
